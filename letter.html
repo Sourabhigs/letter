@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Letter for You 💌</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #ffe4ec, #fff5f8);
+      overflow: hidden;
+    }
+    .envelope {
+      position: relative;
+      width: 200px;
+      height: 140px;
+      background: #ffb6c1;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      transition: transform 0.5s ease;
+      cursor: pointer;
+    }
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60%;
+      background: #ff9bb3;
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transition: transform 0.6s ease;
+      transform-origin: top;
+    }
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+    .letter {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 180px;
+      background: #fffdf8;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 16px;
+      opacity: 0;
+      transition: top 1s ease, opacity 1s ease;
+      text-align: center;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #444;
+    }
+    .envelope.open .letter {
+      top: -120%;
+      opacity: 1;
+    }
+    .heart {
+      position: absolute;
+      font-size: 2rem;
+      color: #ff7aa8;
+      animation: float 3s ease-in-out infinite;
+      opacity: 0.8;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); opacity: 0.8; }
+      50% { transform: translateY(-20px); opacity: 1; }
+      100% { transform: translateY(0px); opacity: 0.8; }
+    }
+
+    /* floating skincare emojis */
+    .skincare {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0;
+      animation: floatUp 4s ease-in-out forwards;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-120px) scale(1); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen">
+
+  <!-- Floating hearts -->
+  <div class="heart" style="top:10%; left:20%;">💖</div>
+  <div class="heart" style="bottom:15%; right:25%;">💞</div>
+  <div class="heart" style="top:30%; right:40%;">💗</div>
+
+  <h1 class="text-3xl text-pink-700 font-bold mb-6 font-serif">A Little Something for You 💌</h1>
+
+  <!-- Envelope -->
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="letter">
+      <h2 class="text-lg font-semibold text-pink-600 mb-2">Dear Monu,</h2>
+      <p>
+        I know you don’t take care of your skinzz 😤<br>
+        so I sent you a lil’ skincare package 💋<br><br>
+        For my gorgeous manz &lt;3 🧿  
+      </p>
+      <p class="mt-3 text-pink-500 font-bold text-sm">With love,<br>Sue 💕</p>
+    </div>
+    <!-- Skincare floating emojis -->
+    <div class="skincare" style="left:10%; top:20%;">🧴</div>
+    <div class="skincare" style="left:50%; top:40%;">💄</div>
+    <div class="skincare" style="left:70%; top:30%;">✨</div>
+  </div>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const skincares = envelope.querySelectorAll('.skincare');
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.toggle('open');
+
+      if (envelope.classList.contains('open')) {
+        skincares.forEach((emoji, i) => {
+          // delay each emoji slightly
+          emoji.style.animation = `floatUp 4s ease-in-out ${i * 0.5}s forwards`;
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
